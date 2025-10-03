@@ -2,7 +2,7 @@ manifest:
   version: "0.13"
   
   self:
-    path: sensor_hub
+    path: sensor_modem
   
   remotes:
     - name: ncs
