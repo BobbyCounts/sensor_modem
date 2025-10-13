@@ -63,8 +63,11 @@ static uint8_t nus_tx_notify_cb(struct bt_conn *conn, struct bt_gatt_subscribe_p
 		param_stack_free_sub(params);
 		return BT_GATT_ITER_STOP;
 	}
-
-	LOG_INF("BLE Data: %.*s", length, (char*)data);
+	// Maybe later change the ascii conversion to happend in a different thread if needed
+	// to avoid blocking the bt_recv thread
+	char ascii_packet[508];
+	bin2hex((uint8_t *)data, length, ascii_packet, sizeof(ascii_packet));
+	LOG_INF("BLE RX: %s", ascii_packet);
 	return BT_GATT_ITER_CONTINUE;
 }
 
