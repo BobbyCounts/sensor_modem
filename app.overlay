@@ -1,5 +1,5 @@
 &uart00 {
-	current-speed = <115200>;
+	current-speed = <460800>;
 	pinctrl-0 = <&uart00_default>;
 	pinctrl-1 = <&uart00_sleep>;
 	pinctrl-names = "default", "sleep";
@@ -9,6 +9,7 @@
 / {
     chosen {
         zephyr,console = &uart00;
+		zephyr,shell-uart = &uart00;
     };
 };
 
@@ -36,4 +37,5 @@
 &hfxo {
     load-capacitors = "internal";
     load-capacitance-femtofarad = <17000>;
+	startup-time-us = <1400>;
 };
